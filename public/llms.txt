@@ -1,0 +1,30 @@
+# Mellenth
+
+> Mellenth builds governed AI employees, authorized external security swarms, hybrid browser QA automation, and staged ERP data migrations — all running behind explicit human-in-the-loop approval gates.
+
+## Core Products
+- **Prometheus (Early Warning Radar):** Behavioural intelligence engine turning live HTTP signal streams into pre-breach risk visibility.
+- **Zero-Trust Sentinel (24/7 Watchman):** Authorized external attack-surface discovery and 5-agent LangGraph recon swarm (Scout, Analyst, Fixer, Editor, Critic) around subfinder, httpx, nuclei, and testssl.sh.
+- **ConsentArkhe (The Safety Switch):** Authority and policy gate separating safe automatic READs from WRITE/DELETE operations that pause for human sign-off with full audit receipts.
+- **AQW (Tireless App Tester):** Hybrid autonomous QA workforce — learns backend HTTP APIs once, executes daily verification in milliseconds, and uses headless browsers strictly for visual proof.
+- **ADSC (Smart Data Mover):** Staged spreadsheet cleaning, relational schema validation, quarantine isolation, and controlled bulk ERP seeding with read-back reconciliation.
+
+## Why Mellenth
+- **Speed & Efficiency:** Direct HTTP workflows powered by api-anything patterns avoid slow click-by-click DOM scraping.
+- **Safety by Default:** Sensitive writes, bulk imports, and deletions pause at ConsentArkhe until an authorized operator approves.
+- **Plain-English Clarity:** Switchable Simple/Technical modes serve both business owners and security/engineering teams.
+
+## Pricing (USD)
+- **Founding Pilot:** $490 / month — One workflow (QA, ERP staging, or external security sweep) with human-gated setup.
+- **Growth Workforce:** $1,900 / month — Up to 5 governed AI employees across Prometheus, Sentinel, AQW, ADSC & ConsentArkhe.
+- **Enterprise Sovereign:** Custom — Dedicated private deployment, local-only credential vault, SSO, and SLA.
+
+## Machine-Readable Resources
+- [Full Briefing](https://mellenth.tech/llms-full.txt)
+- [Public JSON Catalog](https://mellenth.tech/api/v1/catalog.json)
+- [Privacy Policy](https://mellenth.tech/privacy)
+
+## Contact
+- Website: https://mellenth.tech/
+- Email: info@mellenth.tech
+- Location: India / Global

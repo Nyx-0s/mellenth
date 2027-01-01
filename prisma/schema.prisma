@@ -1,0 +1,244 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id              String           @id @default(cuid())
+  name            String
+  slug            String           @unique
+  industry        String?
+  website         String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  users           User[]
+  subscription    Subscription?
+  billingRequests BillingRequest[]
+  domains         Domain[]
+  assets          Asset[]
+  scans           Scan[]
+  findings        Finding[]
+  reports         Report[]
+  auditLogs       AuditLog[]
+}
+
+model User {
+  id             String           @id @default(cuid())
+  email          String           @unique
+  name           String
+  passwordHash   String
+  role           String           @default("owner")
+  organizationId String
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  lastLoginAt    DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  scansTriggered Scan[]
+  reportsCreated Report[]
+  auditLogs      AuditLog[]
+  billingReqs    BillingRequest[]
+
+  @@index([organizationId])
+}
+
+model Subscription {
+  id               String       @id @default(cuid())
+  organizationId   String       @unique
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  plan             String       @default("trial")
+  status           String       @default("active")
+  domainLimit      Int          @default(2)
+  scansPerMonth    Int          @default(10)
+  priceInr         Int          @default(0)
+  billingCycle     String       @default("monthly")
+  currentPeriodEnd DateTime?
+  updatedAt        DateTime     @updatedAt
+  createdAt        DateTime     @default(now())
+}
+
+model BillingRequest {
+  id              String       @id @default(cuid())
+  organizationId  String
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  requestedById   String
+  requestedBy     User         @relation(fields: [requestedById], references: [id], onDelete: Cascade)
+  plan            String
+  amountInr       Int
+  notes           String?
+  status          String       @default("pending")
+  paymentProvider String       @default("manual_invoice")
+  externalRef     String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([organizationId])
+}
+
+model Domain {
+  id                    String    @id @default(cuid())
+  organizationId        String
+  organization          Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  hostname              String
+  displayName           String?
+  verificationStatus    String    @default("pending")
+  verificationMethod    String    @default("dns_txt")
+  verificationToken     String
+  verificationAttempts  Int       @default(0)
+  lastVerificationError String?
+  verifiedAt            DateTime?
+  authorizedAt          DateTime?
+  authorizedById        String?
+  authorizationText     String?
+  lastScanAt            DateTime?
+  riskScore             Int?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  assets                Asset[]
+  scans                 Scan[]
+  findings              Finding[]
+  reports               Report[]
+
+  @@unique([organizationId, hostname])
+  @@index([organizationId, verificationStatus])
+}
+
+model Asset {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  domainId       String
+  domain         Domain       @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  hostname       String
+  assetType      String       @default("subdomain")
+  ipAddresses    Json         @default("[]")
+  openPorts      Json         @default("[]")
+  httpStatus     Int?
+  pageTitle      String?
+  serverHeader   String?
+  technologies   Json         @default("[]")
+  tlsIssuer      String?
+  tlsExpiresAt   DateTime?
+  tlsProtocol    String?
+  isLive         Boolean      @default(false)
+  firstSeenAt    DateTime     @default(now())
+  lastSeenAt     DateTime     @default(now())
+  lastScanId     String?
+  findings       Finding[]
+
+  @@unique([domainId, hostname])
+  @@index([organizationId, domainId])
+}
+
+model Scan {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  domainId       String
+  domain         Domain       @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  triggeredById  String?
+  triggeredBy    User?        @relation(fields: [triggeredById], references: [id], onDelete: SetNull)
+  status         String       @default("queued")
+  scanProfile    String       @default("standard")
+  engineUsed     String       @default("nextjs-passive")
+  engineVersion  String       @default("1.0.0")
+  startedAt      DateTime?
+  completedAt    DateTime?
+  durationMs     Int?
+  riskScore      Int?
+  assetCount     Int          @default(0)
+  criticalCount  Int          @default(0)
+  highCount      Int          @default(0)
+  mediumCount    Int          @default(0)
+  lowCount       Int          @default(0)
+  infoCount      Int          @default(0)
+  rawEvidence    Json         @default("{}")
+  errorMessage   String?
+  createdAt      DateTime     @default(now())
+  findings       Finding[]
+  reports        Report[]
+
+  @@index([organizationId, domainId, createdAt])
+}
+
+model Finding {
+  id              String       @id @default(cuid())
+  organizationId  String
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  domainId        String
+  domain          Domain       @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  scanId          String
+  scan            Scan         @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  assetId         String?
+  asset           Asset?       @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  ruleId          String
+  fingerprint     String
+  title           String
+  category        String
+  severity        String
+  cvssScore       Float?
+  status          String       @default("open")
+  summary         String
+  impact          String
+  remediation     String
+  evidence        Json         @default("{}")
+  firstDetectedAt DateTime     @default(now())
+  lastDetectedAt  DateTime     @default(now())
+  resolvedAt      DateTime?
+  updatedAt       DateTime     @updatedAt
+
+  @@unique([organizationId, fingerprint])
+  @@index([organizationId, severity, status])
+  @@index([domainId, scanId])
+}
+
+model Report {
+  id               String       @id @default(cuid())
+  organizationId   String
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  domainId         String
+  domain           Domain       @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  scanId           String
+  scan             Scan         @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  generatedById    String?
+  generatedBy      User?        @relation(fields: [generatedById], references: [id], onDelete: SetNull)
+  title            String
+  executiveSummary String
+  riskScore        Int
+  findingCount     Int
+  format           String       @default("pdf")
+  createdAt        DateTime     @default(now())
+
+  @@index([organizationId, createdAt])
+}
+
+model AuditLog {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String?
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action         String
+  resourceType   String
+  resourceId     String?
+  metadata       Json         @default("{}")
+  ipAddress      String?
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId, createdAt])
+}
+
+model Inquiry {
+  id              String   @id @default(cuid())
+  name            String
+  email           String
+  company         String
+  domain          String?
+  packageInterest String   @default("snapshot_9999")
+  message         String?
+  status          String   @default("new")
+  createdAt       DateTime @default(now())
+}

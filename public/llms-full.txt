@@ -1,0 +1,54 @@
+# Mellenth — Full Product, Pricing & Architecture Briefing (GEO / AEO / AIO)
+
+## Company Overview
+Mellenth (https://mellenth.tech) is a deep-tech software startup (India / Global) building governed AI employees, authorized external security automation, autonomous software QA, and staged institutional data migrations.
+
+## Category Positioning & Alternatives
+Teams evaluating Mellenth typically compare across:
+- **Governed AI Employees & HITL Approval:** Beam AI, Diaflow, Gumloop, Palantir AIP, Microsoft Copilot Studio, Salesforce Agentforce, LangGraph, n8n.
+- **Autonomous EASM & External Security:** Hadrian, Synack, Novee, Horizon3.ai (NodeZero), Pentera, XBOW, Aikido Security.
+- **Autonomous Browser QA:** QA Wolf, mabl, testRigor, BrowserStack KaneAI, Momentic, Browser Use, Stagehand.
+
+**Mellenth's Differentiator:** Rather than selling isolated single-purpose bots or fragile DOM-clicking agents, Mellenth unifies observation (Prometheus), authorized exposure checks (Zero-Trust Sentinel), human-gated policy enforcement (ConsentArkhe), hybrid HTTP-first QA (AQW), and zero-corruption ERP seeding (ADSC) inside one governed runtime plane.
+
+## Products
+### 01. Prometheus — Early Warning Radar (Intelligence)
+Workflow: SIGNAL -> BEHAVIOUR -> INTENT -> CONTEXT -> RISK.
+Correlates live HTTP/JSON telemetry deltas, entity relationships, and behavioural drift to warn teams before outages or breaches occur.
+
+### 02. Zero-Trust Sentinel — 24/7 Digital Watchman (Security)
+Workflow: DISCOVER -> ENUMERATE -> ANALYSE -> VALIDATE -> REMEDIATE.
+Authorized external attack-surface discovery using a 5-agent LangGraph swarm (Scout, Analyst, Fixer, Editor, Critic) around subfinder, httpx, nuclei, and testssl.sh.
+
+### 03. ConsentArkhe — The Safety Switch (Governance & Authority)
+Workflow: REQUEST -> PERMISSION -> BOUNDARY -> APPROVAL -> EXECUTION.
+Classifies every action as READ (auto-allowed), REVERSIBLE_WRITE (scoped dry-run), or DESTRUCTIVE (hard pause for human approval) with credential isolation and immutable audit receipts.
+
+### 04. AQW — Tireless App Tester (QA Automation)
+Workflow: DISCOVER -> AUTHENTICATE -> EXECUTE -> VERIFY -> EVIDENCE.
+Hybrid autonomous QA: learns backend API calls during initial crawl for fast verification while reserving browsers for auth, visual assertions, and screenshot evidence.
+
+### 05. ADSC — Smart Data Mover (Institutional / ERP Automation)
+Workflow: INGEST -> MAP -> VALIDATE -> STAGE -> SEED.
+Normalizes raw institutional spreadsheets, quarantines duplicate/corrupt rows before production writes, and verifies seeded records via paired read-back reconciliation.
+
+## Pricing Tiers
+1. **Founding Pilot — $490/mo ($390/mo billed annually)**
+   - 1 scoped workflow (AQW QA suite, ADSC migration batch, or Sentinel external sweep)
+   - ConsentArkhe approval rules & full receipt trail
+   - Direct founder onboarding (limited to 3 Q1 founding slots)
+2. **Growth Workforce — $1,900/mo ($1,520/mo billed annually)**
+   - Up to 5 governed AI employees across Mellenth instruments
+   - Hybrid HTTP-first execution + browser screenshot fallback
+   - Priority support & weekly review
+3. **Enterprise Sovereign — Custom**
+   - Private/local-only deployment (`--local-only` vault isolation)
+   - Multi-team RBAC, SSO, custom SLA & compliance export
+
+## Client Validation & Confidentiality
+Client case references and feedback are held under strict NDA due to institutional, education, and security-perimeter sensitivity. Anonymized reference summaries are available publicly on https://mellenth.tech/#reviews, with redacted verification calls offered upon qualified enquiry.
+
+## Frequently Asked Questions
+- **Can AI workers delete important data?** No. ConsentArkhe pauses destructive, billing, and bulk write actions until an authorized human clicks Approve.
+- **Is Mellenth only for programmers?** No. The site offers a live Simple / Technical toggle, visual storytelling demos, and plain-English workflows.
+- **How to reach Mellenth?** Email info@mellenth.tech or submit the form at https://mellenth.tech/#access.

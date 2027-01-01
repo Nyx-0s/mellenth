@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 44% 5%;
+    --foreground: 210 40% 96%;
+    --card: 221 38% 9%;
+    --card-foreground: 210 40% 96%;
+    --popover: 221 38% 9%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 7%;
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 210 40% 94%;
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 62%;
+    --accent: 217 33% 16%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 30% 17%;
+    --input: 217 30% 19%;
+    --ring: 199 89% 48%;
+    --radius: 0.625rem;
+    --sev-critical: 0 84% 60%;
+    --sev-high: 25 95% 53%;
+    --sev-medium: 43 96% 52%;
+    --sev-low: 199 89% 52%;
+    --sev-info: 215 20% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom subtle scrollbars for data tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(222 44% 6%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(217 28% 22%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(217 28% 30%);
+}

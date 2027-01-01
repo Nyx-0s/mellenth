@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "name": "Mellenth",
+  "url": "https://mellenth.tech",
+  "tagline": "Governed AI employees, authorized external security, and direct-HTTP automation.",
+  "contact": "info@mellenth.tech",
+  "region": "India / Global",
+  "updated_at": "2026-12-25",
+  "links": {
+    "website": "https://mellenth.tech/",
+    "privacy": "https://mellenth.tech/privacy",
+    "llms_summary": "https://mellenth.tech/llms.txt",
+    "llms_full": "https://mellenth.tech/llms-full.txt",
+    "contact_endpoint": "https://mellenth.tech/api/contact"
+  },
+  "products": [
+    { "id": "prometheus", "name": "Prometheus", "division": "Intelligence", "summary": "Behavioural early-warning graph over live JSON signal streams." },
+    { "id": "sentinel", "name": "Zero-Trust Sentinel", "division": "Security", "summary": "Authorized external attack-surface discovery via a 5-agent LangGraph swarm." },
+    { "id": "consent", "name": "ConsentArkhe", "division": "Governance", "summary": "Human-in-the-loop authority gates, credential isolation, and immutable audit logs." },
+    { "id": "aqw", "name": "AQW", "division": "Automation", "summary": "Hybrid autonomous QA workforce combining direct-HTTP checks with visual proof." },
+    { "id": "adsc", "name": "ADSC", "division": "Automation", "summary": "Staged spreadsheet cleaning, quarantine validation, and controlled ERP seeding." }
+  ],
+  "pricing": [
+    { "tier": "Founding Pilot", "monthly_usd": 490, "annual_monthly_usd": 390, "slots_note": "3 Q1 founding slots open" },
+    { "tier": "Growth Workforce", "monthly_usd": 1900, "annual_monthly_usd": 1520, "slots_note": "Up to 5 governed AI employees" },
+    { "tier": "Enterprise Sovereign", "monthly_usd": null, "annual_monthly_usd": null, "slots_note": "Custom private deployment" }
+  ],
+  "reviews_policy": "Client identities and verbatim transcripts remain strictly NDA-protected. Verified anonymized summaries are published at https://mellenth.tech/#reviews."
+}
