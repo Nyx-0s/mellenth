@@ -19,7 +19,7 @@ export async function GET(req: Request) {
 
   let upiUri: string | null = null;
   let upiQrDataUrl: string | null = null;
-  if (cfg.upi.configured && cfg.upi.id) {
+  if (cfg.upi.id) {
     upiUri = buildUpiUri({
       upiId: cfg.upi.id,
       payeeName: cfg.upi.name,
@@ -27,6 +27,22 @@ export async function GET(req: Request) {
       note: `${ref} ${pkg.id}`,
     });
     upiQrDataUrl = await QRCode.toDataURL(upiUri, {
+      margin: 1,
+      width: 240,
+      color: { dark: "#060305", light: "#ffffff" },
+    });
+  }
+
+  let altUpiUri: string | null = null;
+  let altUpiQrDataUrl: string | null = null;
+  if (cfg.upi.altId) {
+    altUpiUri = buildUpiUri({
+      upiId: cfg.upi.altId,
+      payeeName: cfg.upi.name,
+      amountInr: pkg.priceInr,
+      note: `${ref} ${pkg.id}`,
+    });
+    altUpiQrDataUrl = await QRCode.toDataURL(altUpiUri, {
       margin: 1,
       width: 240,
       color: { dark: "#060305", light: "#ffffff" },
@@ -45,6 +61,8 @@ export async function GET(req: Request) {
       id: pkg.id,
       upiUri,
       upiQrDataUrl,
+      altUpiUri,
+      altUpiQrDataUrl,
       paypalUrl,
     },
   });

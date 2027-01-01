@@ -28,6 +28,8 @@ interface PaymentConfigResponse {
     id: string;
     upiUri: string | null;
     upiQrDataUrl: string | null;
+    altUpiUri: string | null;
+    altUpiQrDataUrl: string | null;
     paypalUrl: string | null;
   };
 }
@@ -36,6 +38,7 @@ export default function PayPage() {
   const [data, setData] = useState<PaymentConfigResponse | null>(null);
   const [packageId, setPackageId] = useState("snapshot");
   const [method, setMethod] = useState<PaymentMethod>("upi");
+  const [useAltUpi, setUseAltUpi] = useState(false);
   const [customerName, setCustomerName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -107,6 +110,9 @@ export default function PayPage() {
   }
 
   const cfg = data?.config;
+  const activeUpiId = useAltUpi && cfg?.upi.altId ? cfg.upi.altId : cfg?.upi.id || cfg?.upi.altId || null;
+  const activeUpiQr = useAltUpi && data?.selected.altUpiQrDataUrl ? data.selected.altUpiQrDataUrl : data?.selected.upiQrDataUrl || data?.selected.altUpiQrDataUrl || null;
+  const activeUpiUri = useAltUpi && data?.selected.altUpiUri ? data.selected.altUpiUri : data?.selected.upiUri || data?.selected.altUpiUri || null;
 
   return (
     <div className="min-h-screen bg-[#060305] text-[#f6f3f2]">
@@ -185,45 +191,86 @@ export default function PayPage() {
 
               {/* UPI Panel */}
               {method === "upi" && (
-                <div className="rounded-md border border-[#28171d] bg-[#080406] p-4">
-                  {cfg?.upi.configured && cfg.upi.id ? (
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                      {data?.selected.upiQrDataUrl && (
-                        <img
-                          src={data.selected.upiQrDataUrl}
-                          alt="UPI payment QR code"
-                          className="h-36 w-36 rounded-md border border-white/15 bg-white p-1.5"
-                        />
-                      )}
-                      <div className="space-y-2 text-xs">
-                        <div className="text-[#9e9296]">Scan with GPay, PhonePe, Paytm, or BHIM:</div>
-                        <div className="flex items-center gap-2">
-                          <code className="rounded border border-[#28171d] bg-[#0e070a] px-2.5 py-1.5 font-mono text-emerald-300">
-                            {cfg.upi.id}
-                          </code>
-                          <Button
+                <div className="rounded-md border border-[#28171d] bg-[#080406] p-4 space-y-4">
+                  {cfg?.upi.configured && activeUpiId ? (
+                    <>
+                      {cfg.upi.id && cfg.upi.altId && (
+                        <div className="flex flex-wrap gap-2">
+                          <button
                             type="button"
-                            size="sm"
-                            variant="outline"
-                            className="h-7 border-[#3a2029]"
-                            onClick={() => copyValue("upi", cfg.upi.id!)}
+                            onClick={() => setUseAltUpi(false)}
+                            className={`rounded border px-2.5 py-1 text-[11px] font-mono transition ${
+                              !useAltUpi
+                                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-200"
+                                : "border-[#28171d] text-[#9e9296] hover:text-white"
+                            }`}
                           >
-                            {copiedKey === "upi" ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                          </Button>
-                        </div>
-                        <div className="font-mono text-white">
-                          Amount: ₹{selectedPkg?.priceInr.toLocaleString("en-IN")} ({cfg.upi.name})
-                        </div>
-                        {data?.selected.upiUri && (
-                          <a
-                            href={data.selected.upiUri}
-                            className="inline-flex items-center gap-1.5 rounded bg-emerald-600 px-3 py-1.5 font-medium text-white hover:bg-emerald-500"
+                            Primary: {cfg.upi.id}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setUseAltUpi(true)}
+                            className={`rounded border px-2.5 py-1 text-[11px] font-mono transition ${
+                              useAltUpi
+                                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-200"
+                                : "border-[#28171d] text-[#9e9296] hover:text-white"
+                            }`}
                           >
-                            Open UPI App <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
+                            Alternate (SBI): {cfg.upi.altId}
+                          </button>
+                        </div>
+                      )}
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                        {activeUpiQr && (
+                          <img
+                            src={activeUpiQr}
+                            alt={`UPI QR code for ${activeUpiId}`}
+                            className="h-40 w-40 rounded-md border border-white/15 bg-white p-1.5"
+                          />
                         )}
+                        <div className="space-y-2 text-xs">
+                          <div className="text-[#9e9296]">Scan with GPay, PhonePe, Paytm, or BHIM:</div>
+                          <div className="flex items-center gap-2">
+                            <code className="rounded border border-[#28171d] bg-[#0e070a] px-2.5 py-1.5 font-mono text-emerald-300">
+                              {activeUpiId}
+                            </code>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="h-7 border-[#3a2029]"
+                              onClick={() => copyValue("upi", activeUpiId)}
+                            >
+                              {copiedKey === "upi" ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                            </Button>
+                          </div>
+                          <div className="font-mono text-white">
+                            Amount: ₹{selectedPkg?.priceInr.toLocaleString("en-IN")} ({cfg.upi.name})
+                          </div>
+                          {useAltUpi && (
+                            <div className="text-[11px] text-[#9e9296]">
+                              Receiving bank: State Bank of India (••0787) ·{" "}
+                              <a
+                                href="/upi-qr-sbi.jpeg"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-sky-400 hover:underline"
+                              >
+                                View original SBI QR
+                              </a>
+                            </div>
+                          )}
+                          {activeUpiUri && (
+                            <a
+                              href={activeUpiUri}
+                              className="inline-flex items-center gap-1.5 rounded bg-emerald-600 px-3 py-1.5 font-medium text-white hover:bg-emerald-500"
+                            >
+                              Open UPI App <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                        </div>
                       </div>
-                    </div>
+                    </>
                   ) : (
                     <p className="text-xs leading-6 text-[#d5c8cc]">
                       Direct UPI ID is ready to activate — set{" "}

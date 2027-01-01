@@ -149,8 +149,13 @@ export async function generateProformaInvoicePdf(params: {
 
   const lines: string[] = [];
   if (params.paymentMethod === "upi") {
-    if (cfg.upi.configured && cfg.upi.id) {
-      lines.push(`UPI ID: ${cfg.upi.id}  (Payee: ${cfg.upi.name})`);
+    if (cfg.upi.configured && (cfg.upi.id || cfg.upi.altId)) {
+      if (cfg.upi.id) {
+        lines.push(`Primary UPI ID: ${cfg.upi.id}  (Payee: ${cfg.upi.name})`);
+      }
+      if (cfg.upi.altId) {
+        lines.push(`Alternate UPI ID (SBI): ${cfg.upi.altId}  (Payee: ${cfg.upi.name})`);
+      }
       lines.push(`Amount: INR ${params.pkg.priceInr.toLocaleString("en-IN")}`);
       lines.push(`Payment Note: ${params.invoiceRef}`);
     } else {

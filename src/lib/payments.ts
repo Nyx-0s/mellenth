@@ -117,6 +117,7 @@ export interface PublicPaymentRailConfig {
   upi: {
     configured: boolean;
     id: string | null;
+    altId: string | null;
     name: string;
   };
   bank: {
@@ -137,6 +138,7 @@ export interface PublicPaymentRailConfig {
 
 export function getPaymentConfig(): PublicPaymentRailConfig {
   const upiId = process.env.PAYMENT_UPI_ID?.trim() || null;
+  const upiAltId = process.env.PAYMENT_UPI_ALT_ID?.trim() || null;
   const upiName = process.env.PAYMENT_UPI_NAME?.trim() || "Mellenth";
   const accountName = process.env.PAYMENT_BANK_ACCOUNT_NAME?.trim() || null;
   const bankName = process.env.PAYMENT_BANK_NAME?.trim() || null;
@@ -148,8 +150,9 @@ export function getPaymentConfig(): PublicPaymentRailConfig {
 
   return {
     upi: {
-      configured: Boolean(upiId),
+      configured: Boolean(upiId || upiAltId),
       id: upiId,
+      altId: upiAltId,
       name: upiName,
     },
     bank: {
