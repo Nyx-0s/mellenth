@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: mellenth-sentinel-scanner
+    runtime: docker
+    rootDir: scanner
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SCANNER_API_SECRET
+        generateValue: true

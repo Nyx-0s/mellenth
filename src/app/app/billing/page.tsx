@@ -175,8 +175,12 @@ export default function BillingPage() {
         })}
       </div>
 
-      <p className="text-xs text-slate-500">
-        Commercial invoicing is processed via GST invoice / Razorpay link upon request approval. No card is charged directly in this MVP workspace.
+      <p className="text-xs text-slate-400">
+        Pay directly via UPI, Bank Transfer (NEFT/IMPS/RTGS/SWIFT), or PayPal.me on{" "}
+        <a href="/pay" className="font-medium text-sky-400 hover:underline">
+          mellenth.tech/pay
+        </a>{" "}
+        and submit your UTR or PayPal transaction ID for verification. No card is charged directly in this workspace.
       </p>
 
       {/* Request History */}

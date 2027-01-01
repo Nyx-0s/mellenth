@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/consentarkhe", label: "ConsentArkhe" },
   { href: "/aqw", label: "AQW" },
   { href: "/adsc", label: "ADSC" },
+  { href: "/pay", label: "Pay / Invoice" },
   { href: "/investor", label: "Data Room" },
 ];
 

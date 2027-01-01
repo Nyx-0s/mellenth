@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { sendFounderNotification } from "@/lib/mailer";
 
 const contactSchema = z.object({
   name: z.string().min(1).max(120).optional(),
@@ -45,6 +46,19 @@ export async function POST(req: Request) {
         console.error("[contact] db persist warning:", err);
       }
     }
+
+    await sendFounderNotification({
+      subject: `[Mellenth Inquiry] ${d.company || d.name || d.email}`,
+      replyTo: d.email,
+      text: [
+        `New inquiry from mellenth.tech`,
+        `Name: ${d.name || "—"}`,
+        `Email: ${d.email}`,
+        `Company: ${d.company || "—"}`,
+        `Domain: ${d.domain || "—"}`,
+        `Details: ${messageParts || "—"}`,
+      ].join("\n"),
+    });
 
     return NextResponse.json(
       {

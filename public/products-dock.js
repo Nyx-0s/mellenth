@@ -29,6 +29,7 @@
     '<a href="/consentarkhe">ConsentArkhe</a>' +
     '<a href="/aqw">AQW</a>' +
     '<a href="/adsc">ADSC</a>' +
+    '<a href="/pay">Pay</a>' +
     '<a href="/investor" class="ml-room">Data Room</a>' +
     '<button type="button" class="ml-min" aria-label="Hide product dock" title="Minimize">×</button>';
 

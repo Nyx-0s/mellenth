@@ -4,6 +4,7 @@ import { requireOrgSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { SENTINEL_PLANS, type PlanId } from "@/lib/plans";
 import { extractClientIp, writeAuditLog } from "@/lib/audit";
+import { sendFounderNotification } from "@/lib/mailer";
 
 const requestSchema = z.object({
   plan: z.enum(["snapshot", "remediation", "continuous_starter", "continuous_pro"]),
@@ -79,10 +80,16 @@ export async function POST(req: Request) {
     ipAddress: extractClientIp(req.headers),
   });
 
+  await sendFounderNotification({
+    subject: `[Sentinel Upgrade] ${session.user.organizationName} -> ${plan.name}`,
+    replyTo: session.user.email ?? undefined,
+    text: `Org: ${session.user.organizationName}\nUser: ${session.user.email}\nPlan: ${plan.name} (${plan.priceLabel})\nNotes: ${parsed.data.notes || "—"}`,
+  });
+
   return NextResponse.json(
     {
       request: billingReq,
-      message: `Commercial request recorded for ${plan.name} (${plan.priceLabel}). Invoicing / Razorpay payment link will be sent to ${session.user.email}.`,
+      message: `Upgrade request recorded for ${plan.name} (${plan.priceLabel}). Complete payment via UPI, Bank Transfer, or PayPal at /pay.`,
     },
     { status: 201 }
   );

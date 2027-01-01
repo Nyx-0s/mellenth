@@ -75,8 +75,16 @@ export default function InvestorDataRoomPage() {
               </Link>
             </Button>
             <Button variant="outline" className="border-[#3a2029]" asChild>
+              <a href="/api/investor/brief" target="_blank" rel="noopener noreferrer">
+                Download Diligence Brief PDF
+              </a>
+            </Button>
+            <Button variant="outline" className="border-[#3a2029]" asChild>
+              <Link href="/pay">Payment &amp; Invoicing (/pay)</Link>
+            </Button>
+            <Button variant="outline" className="border-[#3a2029]" asChild>
               <a href="/api/v1/catalog.json" target="_blank" rel="noopener noreferrer">
-                View JSON Catalog API
+                JSON Catalog API
               </a>
             </Button>
           </div>
@@ -189,7 +197,7 @@ export default function InvestorDataRoomPage() {
               <li>• SSRF IP blocklist &amp; strict domain authorization gate enforced across API &amp; Python scanner</li>
               <li>• SHA-256 hash-chained ConsentArkhe audit receipts with live tamper verifier</li>
               <li>• Multi-tenant PostgreSQL Prisma schema, Auth.js v5 auth, &amp; server-side A4 PDF reports</li>
-              <li>• Machine-readable discovery: /api/v1/catalog.json, /llms.txt, /.well-known/security.txt</li>
+              <li>• Live /pay checkout (UPI QR/deep link, Bank Transfer, PayPal.me), Proforma Invoice PDF, &amp; SMTP alerts</li>
             </ul>
           </div>
 
@@ -199,8 +207,8 @@ export default function InvestorDataRoomPage() {
               Next Milestones for Institutional Diligence
             </div>
             <ul className="mt-4 space-y-2 text-xs leading-5 text-[#d5c8cc]">
-              <li>• Attach production managed PostgreSQL (Neon/Supabase) &amp; AUTH_SECRET in Vercel</li>
-              <li>• Enable live payment gateway (Razorpay / Stripe) webhooks for automated billing</li>
+              <li>• Add founder UPI ID, bank account, &amp; PayPal username env vars on Vercel to display live transfer details</li>
+              <li>• Attach managed PostgreSQL (Neon/Supabase) &amp; AUTH_SECRET in Vercel for persistent /app accounts</li>
               <li>• Deploy dedicated Python FastAPI scanner worker &amp; configure SCANNER_ENGINE_URL</li>
               <li>• Add paying pilot customer metrics (MRR, retention, anonymized case studies)</li>
               <li>• Complete independent third-party penetration test &amp; SOC 2 readiness audit</li>
