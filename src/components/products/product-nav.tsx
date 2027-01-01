@@ -6,6 +6,7 @@ import { Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
+  { href: "/employees", label: "AI Employees" },
   { href: "/prometheus", label: "Prometheus" },
   { href: "/sentinel", label: "Sentinel" },
   { href: "/consentarkhe", label: "ConsentArkhe" },

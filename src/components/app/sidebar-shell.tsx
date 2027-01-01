@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
   Activity,
+  Bot,
   CreditCard,
   FileDown,
   Globe,
@@ -22,6 +23,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/app", label: "Overview", icon: LayoutDashboard, exact: true },
+  { href: "/employees", label: "AI Employees", icon: Bot },
   { href: "/app/domains", label: "Domains & Verify", icon: Globe },
   { href: "/app/assets", label: "Asset Inventory", icon: Server },
   { href: "/app/findings", label: "Findings", icon: ShieldAlert },

@@ -24,13 +24,14 @@
   var expandedHtml =
     '<span class="ml-dot" aria-hidden="true"></span>' +
     '<span class="ml-label">Live Apps</span>' +
+    '<a href="/employees" class="ml-room">AI Employees</a>' +
     '<a href="/prometheus">Prometheus</a>' +
     '<a href="/sentinel">Sentinel</a>' +
     '<a href="/consentarkhe">ConsentArkhe</a>' +
     '<a href="/aqw">AQW</a>' +
     '<a href="/adsc">ADSC</a>' +
     '<a href="/pay">Pay</a>' +
-    '<a href="/investor" class="ml-room">Data Room</a>' +
+    '<a href="/investor">Data Room</a>' +
     '<button type="button" class="ml-min" aria-label="Hide product dock" title="Minimize">×</button>';
 
   dock.innerHTML = expandedHtml;
