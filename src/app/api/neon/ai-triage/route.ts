@@ -21,11 +21,5 @@ export async function POST(req: Request) {
   }
 
   const out = await generateFindingTriage(parsed.data);
-  if (!out.ok) {
-    return NextResponse.json(
-      { error: out.message, code: out.code, billingUrl: out.billingUrl },
-      { status: out.code === "credits_required" ? 402 : 503 }
-    );
-  }
   return NextResponse.json(out);
 }
