@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { AI_EMPLOYEES, type EmployeeId, type EmployeeTaskResult } from "@/lib/employees";
-import { PROMETHEUS_SCARIOS, analyzeSignalStream } from "@/lib/engines/prometheus";
+import { PROMETHEUS_SCENARIOS, analyzeSignalStream } from "@/lib/engines/prometheus";
 import { buildMellenthSelfSuite, runAqwSuite } from "@/lib/engines/aqw";
 import { ADSC_SAMPLES, runAdscPipeline } from "@/lib/engines/adsc";
 import {
@@ -42,7 +42,7 @@ async function runSingleEmployee(
   const start = Date.now();
 
   if (id === "prometheus") {
-    const analysis = analyzeSignalStream(PROMETHEUS_SCARIOS.credential_cascade.events);
+    const analysis = analyzeSignalStream(PROMETHEUS_SCENARIOS.credential_cascade.events);
     const topGate = analysis.counterfactuals[0];
     const receiptAction: EmployeeTaskResult["receiptAction"] = {
       actionType: "READ",
