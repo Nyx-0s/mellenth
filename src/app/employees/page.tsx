@@ -376,6 +376,7 @@ export default function AiEmployeesPage() {
                       </div>
                     </div>
                     <Badge
+                      className="shrink-0 whitespace-nowrap"
                       variant={
                         emp.autonomyLevel === "auto_read"
                           ? "verified"
@@ -408,7 +409,7 @@ export default function AiEmployeesPage() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between text-[11px] text-[#9e9296]">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9e9296]">
                     <span className="font-mono text-[#d5c8cc]">{emp.priceLabel}</span>
                     <span className="font-mono">Engine: {emp.engineName}</span>
                   </div>
