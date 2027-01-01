@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#0d1320" stroke="#1e293b" stroke-width="1.5"/>
-  <path d="M16 6.5L8.5 9.8V15.4C8.5 20.1 11.7 24.4 16 25.8C20.3 24.4 23.5 20.1 23.5 15.4V9.8L16 6.5Z" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" fill="#0ea5e9" fill-opacity="0.14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="8" fill="#060305"/>
+  <rect x="1" y="1" width="62" height="62" rx="7" stroke="#28171d" stroke-width="1.5"/>
+  <polygon points="12.5,8 17.3,21 17.3,29.5 12.5,22" fill="#b8b6b5"/>
+  <polygon points="51.5,8 46.7,21 46.7,29.5 51.5,22" fill="#b8b6b5"/>
+  <polygon points="12.5,22 17.3,29.5 17.3,45 22,53 12.5,45" fill="#f0eeec"/>
+  <polygon points="51.5,22 46.7,29.5 46.7,45 42,53 51.5,45" fill="#f0eeec"/>
+  <polygon points="17.3,29.5 22,32.5 22,53 17.3,45" fill="#d0cecd"/>
+  <polygon points="46.7,29.5 42,32.5 42,53 46.7,45" fill="#d0cecd"/>
+  <polygon points="12.5,8 31.2,28.5 31.2,36.2 17.3,21" fill="#f6f3f2"/>
+  <polygon points="51.5,8 32.8,28.5 32.8,36.2 46.7,21" fill="#f6f3f2"/>
+  <polygon points="17.3,21 31.2,36.2 31.2,43.2 22,32.5" fill="#c8c6c5"/>
+  <polygon points="46.7,21 32.8,36.2 32.8,43.2 42,32.5" fill="#c8c6c5"/>
+  <rect x="31.05" y="8" width="1.9" height="48" fill="#e11d2e"/>
 </svg>

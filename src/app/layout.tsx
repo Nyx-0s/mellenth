@@ -21,6 +21,10 @@ export const metadata: Metadata = {
   },
   description:
     "Authorization-first external attack surface monitoring and security intelligence SaaS by Mellenth. Verify domains, uncover exposed services, classify risk, and export executive PDF reports.",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({

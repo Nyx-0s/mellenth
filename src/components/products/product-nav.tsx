@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Shield } from "lucide-react";
+import { MellenthMark } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -22,8 +22,8 @@ export function ProductNav() {
     <header className="sticky top-0 z-40 border-b border-[#28171d] bg-[#060305]/92 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#3a2029] bg-[#14090d] text-[#e11d2e]">
-            <Shield className="h-3.5 w-3.5" strokeWidth={2.3} />
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#3a2029] bg-[#060305]">
+            <MellenthMark className="h-[18px] w-[18px]" />
           </span>
           <span className="text-sm font-semibold tracking-tight text-[#f6f3f2]">
             Mellenth
