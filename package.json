@@ -18,6 +18,8 @@
   "dependencies": {
     "@neon/config": "^1.20.2",
     "@neon/env": "^2.2.3",
+    "@neon/realtime": "^0.3.1",
+    "@neon/realtime-react": "^0.3.0",
     "@prisma/client": "^6.5.0",
     "@radix-ui/react-checkbox": "^1.1.4",
     "@radix-ui/react-dialog": "^1.1.6",
