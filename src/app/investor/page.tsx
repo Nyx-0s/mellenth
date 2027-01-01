@@ -11,7 +11,8 @@ export const metadata = {
 const PRODUCTS = [
   {
     name: "Zero-Trust Sentinel",
-    division: "Security",
+    hire: "Warden · Chief Exposure Officer",
+    division: "Security Engine",
     href: "/sentinel",
     consoleHref: "/app",
     differentiator:
@@ -20,23 +21,26 @@ const PRODUCTS = [
   },
   {
     name: "Prometheus",
-    division: "Intelligence",
+    hire: "Vesper · Night-Watch Threat Strategist",
+    division: "Intelligence Engine",
     href: "/prometheus",
     differentiator:
-      "Directed causal graph over live JSON signal streams combining Shannon entropy, burst z-scores, two-hop risk propagation, and simulated ConsentArkhe containment ROI.",
+      "Directed causal graph over live JSON signal streams combining Shannon entropy, burst z-scores, two-hop risk propagation, and simulated gate containment ROI.",
     status: "Working Engine",
   },
   {
     name: "ConsentArkhe",
-    division: "Governance",
+    hire: "Arbiter · Chief Trust & Authority Officer",
+    division: "Governance Engine",
     href: "/consentarkhe",
     differentiator:
-      "Policy gate separating reversible READs from risky mutations with a SHA-256 hash-chained audit ledger and live tamper-detection verification.",
+      "Constitutional policy gate separating reversible READs from risky mutations with a SHA-256 hash-chained audit ledger and live tamper-detection verification.",
     status: "Working Engine",
   },
   {
     name: "AQW",
-    division: "Automation",
+    hire: "Axiom · Principal Release Auditor",
+    division: "Verification Engine",
     href: "/aqw",
     differentiator:
       "Direct-HTTP contract, JSON schema, security-header, and latency-budget runner verifying live endpoints in milliseconds instead of brittle DOM click loops.",
@@ -44,10 +48,11 @@ const PRODUCTS = [
   },
   {
     name: "ADSC",
-    division: "Automation",
+    hire: "Sable · Principal Migration Controller",
+    division: "Operations Engine",
     href: "/adsc",
     differentiator:
-      "Quarantine-first ERP migration engine with field normalization, duplicate/schema isolation, ConsentArkhe batch gating, and SHA-256 read-back reconciliation proof.",
+      "Quarantine-first ERP migration engine with field normalization, duplicate/schema isolation, Arbiter batch gating, and SHA-256 read-back reconciliation proof.",
     status: "Working Engine",
   },
 ];
@@ -63,15 +68,15 @@ export default function InvestorDataRoomPage() {
             Mellenth Systems · Diligence &amp; Architecture Data Room
           </div>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Five interconnected products. One governed control plane.
+            Five engines. Five accountable digital hires. One governance spine.
           </h1>
           <p className="mt-3 text-sm leading-6 text-[#9e9296]">
-            This data room summarizes exactly what is built and verifiable live on mellenth.tech today, how the five modules reinforce each other, our commercial pricing tiers, and the concrete next milestones required for external funding diligence.
+            Customers buy either standalone infrastructure engines or deploy Vesper, Warden, Axiom, Sable, and Arbiter as governed AI employees — each executing real code and sealing SHA-256 receipts under Arbiter.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Button className="bg-[#e11d2e] text-white hover:bg-[#ff3040]" asChild>
-              <Link href="/prometheus">
-                Launch Live Product Suite <ArrowRight className="h-4 w-4" />
+              <Link href="/employees">
+                Watch AI Employees Live <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button variant="outline" className="border-[#3a2029]" asChild>
@@ -126,6 +131,9 @@ export default function InvestorDataRoomPage() {
                   <Badge variant="verified">{p.status}</Badge>
                 </div>
                 <h3 className="mt-2 text-base font-semibold text-white">{p.name}</h3>
+                <div className="mt-0.5 font-mono text-[11px] text-[#ff8678]">
+                  Operator: {p.hire}
+                </div>
                 <p className="mt-2 flex-1 text-xs leading-5 text-[#9e9296]">
                   {p.differentiator}
                 </p>

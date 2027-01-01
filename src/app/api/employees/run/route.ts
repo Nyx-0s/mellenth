@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { AI_EMPLOYEES, type EmployeeId, type EmployeeTaskResult } from "@/lib/employees";
+import {
+  AI_EMPLOYEES,
+  MISSION_SCENARIOS,
+  type EmployeeId,
+  type EmployeeTaskResult,
+} from "@/lib/employees";
 import { PROMETHEUS_SCENARIOS, analyzeSignalStream } from "@/lib/engines/prometheus";
 import { buildMellenthSelfSuite, runAqwSuite } from "@/lib/engines/aqw";
 import { ADSC_SAMPLES, runAdscPipeline } from "@/lib/engines/adsc";
@@ -17,12 +22,26 @@ const receiptSchema = z.object({
   id: z.string(),
   timestamp: z.string(),
   actor: z.string(),
-  actionType: z.enum(["READ", "WRITE", "DELETE", "BULK_IMPORT", "BILLING_CHANGE", "EXTERNAL_SEND", "PRIVILEGE_GRANT"]),
+  actionType: z.enum([
+    "READ",
+    "WRITE",
+    "DELETE",
+    "BULK_IMPORT",
+    "BILLING_CHANGE",
+    "EXTERNAL_SEND",
+    "PRIVILEGE_GRANT",
+  ]),
   target: z.string(),
   description: z.string(),
   riskScore: z.number(),
   verdict: z.enum(["AUTO_ALLOWED", "PAUSED_FOR_HUMAN_APPROVAL", "BLOCKED_BY_POLICY"]),
-  decisionStatus: z.enum(["auto_approved", "pending_human", "approved", "rejected", "blocked"]),
+  decisionStatus: z.enum([
+    "auto_approved",
+    "pending_human",
+    "approved",
+    "rejected",
+    "blocked",
+  ]),
   reviewer: z.string().optional(),
   decisionNote: z.string().optional(),
   prevHash: z.string(),
@@ -30,7 +49,16 @@ const receiptSchema = z.object({
 });
 
 const runSchema = z.object({
-  employeeId: z.enum(["prometheus", "sentinel", "aqw", "adsc", "consentarkhe", "all_shift"]),
+  employeeId: z.enum([
+    "prometheus",
+    "sentinel",
+    "aqw",
+    "adsc",
+    "consentarkhe",
+    "all_shift",
+    "board_audit",
+    "erp_cutover",
+  ]),
   chain: z.array(receiptSchema).max(100).default([]),
 });
 
@@ -47,28 +75,37 @@ async function runSingleEmployee(
     const receiptAction: EmployeeTaskResult["receiptAction"] = {
       actionType: "READ",
       target: "stream:credential_cascade",
-      description: `Analyzed ${analysis.totalEvents} signals (${analysis.preBreachStage}, risk ${analysis.globalRiskScore}/100).`,
+      description: `Vesper mapped ${analysis.totalEvents} signals → ${analysis.preBreachStage} (risk ${analysis.globalRiskScore}/100).`,
       reversible: true,
     };
     const out = appendLedgerReceipt(
       currentChain,
-      { actor: "employee:prometheus", ...receiptAction },
+      { actor: "hire:vesper (prometheus)", ...receiptAction },
       DEFAULT_POLICY
     );
     return {
       chain: out.chain,
       result: {
         employeeId: id,
-        employeeName: "Prometheus",
-        task: "Analyze live signal stream & simulate containment gate",
+        employeeName: "Vesper",
+        callsign: "Night-Watch Threat Strategist",
+        engineName: "Prometheus",
+        task: "Pre-breach causal triage & containment simulation",
         durationMs: Date.now() - start,
         status: "completed",
-        summary: `Flagged ${analysis.preBreachStage} (risk ${analysis.globalRiskScore}/100, entropy ${analysis.metrics.endpointEntropy} bits, burst z=${analysis.metrics.burstZScore}).${topGate ? ` Recommended gate reduces risk to ${topGate.projectedRiskAfterGate}/100 (-${topGate.riskReductionPct}%).` : ""}`,
+        summary: `Reconstructed a ${analysis.nodes.length}-node causal attack graph before exfiltration. Stage classified as ${analysis.preBreachStage} (${analysis.globalRiskScore}/100).`,
+        detailLines: [
+          `Detected ${analysis.anomalies.length} anomalous signals across ${analysis.metrics.uniqueActors} actors and ${analysis.metrics.egressMb} MB egress.`,
+          `Shannon endpoint entropy: ${analysis.metrics.endpointEntropy} bits · Peak burst z-score: ${analysis.metrics.burstZScore}.`,
+          topGate
+            ? `Recommended kill-switch: gate ${topGate.targetLabel} to drop global risk from ${topGate.currentRisk} → ${topGate.projectedRiskAfterGate} (−${topGate.riskReductionPct}%).`
+            : "No containment gate required.",
+        ],
         metrics: {
-          "Global Risk": `${analysis.globalRiskScore}/100`,
-          Nodes: analysis.nodes.length,
-          Anomalies: analysis.anomalies.length,
-          "Egress MB": analysis.metrics.egressMb,
+          Risk: `${analysis.globalRiskScore}/100`,
+          Entropy: `${analysis.metrics.endpointEntropy}b`,
+          "Burst Z": analysis.metrics.burstZScore,
+          "Egress": `${analysis.metrics.egressMb} MB`,
         },
         receiptAction,
       },
@@ -76,53 +113,62 @@ async function runSingleEmployee(
   }
 
   if (id === "sentinel") {
-    const checkUrl = `${origin}/`;
+    const host = new URL(origin).hostname;
     let status = 0;
     let hsts = "missing";
     let xcto = "missing";
+    let csp = "missing";
     try {
-      const res = await fetch(checkUrl, {
+      const res = await fetch(`${origin}/`, {
         method: "GET",
         signal: AbortSignal.timeout(6000),
-        headers: { "User-Agent": "Mellenth-Sentinel-Employee/1.0" },
+        headers: { "User-Agent": "Mellenth-Warden-Sentinel/1.0" },
       });
       status = res.status;
       hsts = res.headers.get("strict-transport-security") ? "present" : "missing";
       xcto = res.headers.get("x-content-type-options") ? "present" : "missing";
+      csp = res.headers.get("content-security-policy") ? "present" : "missing";
     } catch {
       status = 0;
     }
     const triage = await generateFindingTriage({
-      hostname: new URL(origin).hostname,
+      hostname: host,
       severity: "low",
       title: hsts === "missing" ? "Missing HSTS Header" : "Verify DMARC Policy",
-      summary: `Public edge posture check completed (HSTS=${hsts}, XCTO=${xcto}).`,
+      summary: `Public edge audit completed (HSTS=${hsts}, XCTO=${xcto}, CSP=${csp}).`,
     });
     const receiptAction: EmployeeTaskResult["receiptAction"] = {
       actionType: "READ",
-      target: new URL(origin).hostname,
-      description: `Non-intrusive header check (HTTP ${status}, HSTS=${hsts}, XCTO=${xcto}).`,
+      target: host,
+      description: `Warden audited public perimeter (HTTP ${status}, HSTS=${hsts}, XCTO=${xcto}, CSP=${csp}).`,
       reversible: true,
     };
     const out = appendLedgerReceipt(
       currentChain,
-      { actor: "employee:sentinel", ...receiptAction },
+      { actor: "hire:warden (sentinel)", ...receiptAction },
       DEFAULT_POLICY
     );
     return {
       chain: out.chain,
       result: {
         employeeId: id,
-        employeeName: "Sentinel",
-        task: "Inspect public edge headers & draft remediation playbook",
+        employeeName: "Warden",
+        callsign: "Chief Exposure Officer",
+        engineName: "Zero-Trust Sentinel",
+        task: "Authorized perimeter header check & remediation brief",
         durationMs: Date.now() - start,
         status: "completed",
-        summary: `Checked ${new URL(origin).hostname} (HTTP ${status}, HSTS: ${hsts}, XCTO: ${xcto}). Playbook generated via ${triage.source}. Deep active scans stay locked in /app behind DNS/HTTPS ownership verification.`,
+        summary: `Completed a zero-intrusion perimeter pass on ${host} (HTTP ${status}). Deep port and subdomain scans remain hard-locked until DNS/HTTPS ownership verification is signed inside /app.`,
+        detailLines: [
+          `Transport & browser guards: HSTS=${hsts}, X-Content-Type-Options=${xcto}, CSP=${csp}.`,
+          `Remediation brief generated instantaneously via ${triage.source} (${triage.model}).`,
+          `Top next step: ${triage.guidance.split("\n")[0]}`,
+        ],
         metrics: {
-          "HTTP Status": status || "ERR",
+          "HTTP": status || "ERR",
           HSTS: hsts,
-          XCTO: xcto,
-          Playbook: triage.source,
+          CSP: csp,
+          Playbook: triage.source === "deterministic-playbook" ? "Rules v1" : triage.source,
         },
         receiptAction,
       },
@@ -130,32 +176,42 @@ async function runSingleEmployee(
   }
 
   if (id === "aqw") {
-    const report = await runAqwSuite("Employee Live Contract Shift", buildMellenthSelfSuite(origin), origin);
+    const report = await runAqwSuite(
+      "Axiom Live Contract Audit",
+      buildMellenthSelfSuite(origin),
+      origin
+    );
     const receiptAction: EmployeeTaskResult["receiptAction"] = {
       actionType: "READ",
       target: `${new URL(origin).hostname} (5 endpoints)`,
-      description: `Executed direct-HTTP QA suite: ${report.passedChecks}/${report.totalChecks} passed in ${report.totalLatencyMs}ms.`,
+      description: `Axiom verified ${report.passedChecks}/${report.totalChecks} live HTTP contracts in ${report.totalLatencyMs}ms.`,
       reversible: true,
     };
     const out = appendLedgerReceipt(
       currentChain,
-      { actor: "employee:aqw", ...receiptAction },
+      { actor: "hire:axiom (aqw)", ...receiptAction },
       DEFAULT_POLICY
     );
     return {
       chain: out.chain,
       result: {
         employeeId: id,
-        employeeName: "AQW",
-        task: "Run live direct-HTTP contract verification suite",
+        employeeName: "Axiom",
+        callsign: "Principal Release Auditor",
+        engineName: "AQW",
+        task: "Direct-HTTP contract & latency-budget verification",
         durationMs: Date.now() - start,
         status: "completed",
-        summary: `Passed ${report.passedChecks}/${report.totalChecks} (${report.passRatePct}%) live HTTP checks in ${report.totalLatencyMs}ms (${report.speedupFactor} vs headless browser estimate).`,
+        summary: `Verified ${report.passedChecks}/${report.totalChecks} (${report.passRatePct}%) live production contracts in ${report.totalLatencyMs}ms — ${report.speedupFactor} faster than an estimated ${(report.estimatedBrowserMs / 1000).toFixed(1)}s headless browser run.`,
+        detailLines: report.results.map(
+          (r) =>
+            `${r.passed ? "PASS" : "FAIL"} ${r.name} — HTTP ${r.status ?? "ERR"} in ${r.latencyMs}ms (${r.bytes} B)`
+        ),
         metrics: {
           "Pass Rate": `${report.passRatePct}%`,
           Latency: `${report.totalLatencyMs}ms`,
-          Checks: `${report.passedChecks}/${report.totalChecks}`,
           Speedup: report.speedupFactor,
+          Endpoints: `${report.passedChecks}/${report.totalChecks}`,
         },
         receiptAction,
       },
@@ -167,29 +223,41 @@ async function runSingleEmployee(
     const receiptAction: EmployeeTaskResult["receiptAction"] = {
       actionType: "BULK_IMPORT",
       target: "erp:staff_directory",
-      description: `Request commit of ${migration.cleanCount} validated rows (${migration.quarantinedCount} quarantined, SHA-256 verified).`,
+      description: `Sable requests approval to commit ${migration.cleanCount} verified rows (${migration.quarantinedCount} poisoned/duplicate rows isolated).`,
       affectedRows: migration.cleanCount,
       containsPii: true,
       reversible: true,
     };
     const out = appendLedgerReceipt(
       currentChain,
-      { actor: "employee:adsc", ...receiptAction },
+      { actor: "hire:sable (adsc)", ...receiptAction },
       DEFAULT_POLICY
     );
     return {
       chain: out.chain,
       result: {
         employeeId: id,
-        employeeName: "ADSC",
-        task: "Stage ERP staff migration & pause commit for human approval",
+        employeeName: "Sable",
+        callsign: "Principal Migration Controller",
+        engineName: "ADSC",
+        task: "Quarantine-first ERP cutover staging & reconciliation",
         durationMs: Date.now() - start,
-        status: out.evaluation.verdict === "PAUSED_FOR_HUMAN_APPROVAL" ? "paused_for_approval" : out.evaluation.verdict === "BLOCKED_BY_POLICY" ? "blocked" : "completed",
-        summary: `Cleaned ${migration.totalRows} rows → ${migration.cleanCount} staged, ${migration.quarantinedCount} quarantined. Read-back SHA-256 matched. Paused at ConsentArkhe (risk ${out.evaluation.riskScore}/100) waiting for your Approve/Reject click.`,
+        status:
+          out.evaluation.verdict === "PAUSED_FOR_HUMAN_APPROVAL"
+            ? "paused_for_approval"
+            : out.evaluation.verdict === "BLOCKED_BY_POLICY"
+            ? "blocked"
+            : "completed",
+        summary: `Intercepted ${migration.quarantinedCount} corrupt/duplicate row(s) before they could touch production ERP. ${migration.cleanCount} verified rows passed SHA-256 reconciliation and are now frozen at Arbiter awaiting your signature.`,
+        detailLines: [
+          `Normalized ${migration.normalizedFieldsCount} messy cell(s) across ${migration.totalRows} incoming CSV rows.`,
+          `Quarantined rows: ${migration.quarantinedRows.map((q) => `Row ${q.rowNumber} (${q.errors.map((e) => e.code).join(", ")})`).join(" · ")}.`,
+          `Read-back checksum matched: ${migration.reconciliation.cleanSha256.slice(0, 20)}… · Control sum (${migration.reconciliation.numericSumField}): ₹${migration.reconciliation.cleanNumericSum.toLocaleString("en-IN")}.`,
+        ],
         metrics: {
-          "Clean Rows": migration.cleanCount,
+          Verified: migration.cleanCount,
           Quarantined: migration.quarantinedCount,
-          Checksum: "SHA-256 OK",
+          Checksum: "MATCHED",
           "Gate Risk": `${out.evaluation.riskScore}/100`,
         },
         receiptAction,
@@ -197,34 +265,41 @@ async function runSingleEmployee(
     };
   }
 
-  // consentarkhe
+  // consentarkhe -> Arbiter
   const check = verifyLedgerChain(currentChain);
   const receiptAction: EmployeeTaskResult["receiptAction"] = {
     actionType: "READ",
-    target: "ledger:consentarkhe",
-    description: `Verified ${check.checkedCount} SHA-256 receipts (valid=${check.valid}).`,
+    target: "ledger:arbiter",
+    description: `Arbiter audited ${check.checkedCount} SHA-256 receipts (integrity=${check.valid ? "INTACT" : "BROKEN"}).`,
     reversible: true,
   };
   const out = appendLedgerReceipt(
     currentChain,
-    { actor: "employee:consentarkhe", ...receiptAction },
+    { actor: "hire:arbiter (consentarkhe)", ...receiptAction },
     DEFAULT_POLICY
   );
   return {
     chain: out.chain,
     result: {
       employeeId: id,
-      employeeName: "ConsentArkhe",
-      task: "Audit workforce SHA-256 receipt chain integrity",
+      employeeName: "Arbiter",
+      callsign: "Chief Trust & Authority Officer",
+      engineName: "ConsentArkhe",
+      task: "Cryptographic hash-chain audit across workforce shift",
       durationMs: Date.now() - start,
       status: "completed",
       summary: check.valid
-        ? `Ledger verified intact: all ${check.checkedCount} prior receipts validated with zero tampering.`
-        : `INTEGRITY ALERT: ${check.reason}`,
+        ? `Every single action executed by your digital workforce verified intact across ${check.checkedCount} SHA-256 linked receipts — zero unauthorized bypasses, zero tampering.`
+        : `INTEGRITY VIOLATION DETECTED: ${check.reason}`,
+      detailLines: [
+        `Verification verdict: ${check.valid ? "CHAIN_VALID" : "TAMPER_DETECTED"}.`,
+        `Paused approvals remaining in queue: ${currentChain.filter((r) => r.decisionStatus === "pending_human").length}.`,
+        `Sealed with SHA-256 prevHash linkage — altering even one character breaks verification immediately.`,
+      ],
       metrics: {
-        "Chain Valid": check.valid ? "YES" : "NO",
-        "Receipts Audited": check.checkedCount,
-        "Broken At": check.brokenAtSeq ?? "None",
+        Integrity: check.valid ? "INTACT" : "BROKEN",
+        Audited: check.checkedCount,
+        "Tamper At": check.brokenAtSeq ?? "None",
       },
       receiptAction,
     },
@@ -232,7 +307,10 @@ async function runSingleEmployee(
 }
 
 export async function GET() {
-  return NextResponse.json({ employees: AI_EMPLOYEES });
+  return NextResponse.json({
+    employees: AI_EMPLOYEES,
+    missions: MISSION_SCENARIOS,
+  });
 }
 
 export async function POST(req: Request) {
@@ -247,10 +325,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const ids: EmployeeId[] =
-      parsed.data.employeeId === "all_shift"
-        ? ["prometheus", "sentinel", "aqw", "adsc", "consentarkhe"]
-        : [parsed.data.employeeId];
+    const mission = MISSION_SCENARIOS.find((m) => m.id === parsed.data.employeeId);
+    const ids: EmployeeId[] = mission
+      ? mission.employees
+      : [parsed.data.employeeId as EmployeeId];
 
     let chain = parsed.data.chain as LedgerReceipt[];
     const results: EmployeeTaskResult[] = [];

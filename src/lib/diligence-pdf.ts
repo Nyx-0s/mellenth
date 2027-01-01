@@ -37,14 +37,14 @@ export async function generateDiligenceBriefPdf(): Promise<Uint8Array> {
 
   let y = h - 140;
 
-  page.drawText("1. Live Product Suite", { x: m, y, size: 12, font: bold, color: rgb(0.1, 0.1, 0.12) });
+  page.drawText("1. Dual-Track Platform: 5 AI Employees + 5 Engines", { x: m, y, size: 12, font: bold, color: rgb(0.1, 0.1, 0.12) });
   y -= 18;
   const products = [
-    ["Prometheus (/prometheus)", "Causal graph early-warning engine: Shannon entropy, burst z-scores, multi-hop risk propagation & counterfactual gate simulation."],
-    ["Zero-Trust Sentinel (/sentinel)", "Authorization-first EASM SaaS: DNS TXT / HTTPS ownership gate, SSRF blocklist, Python FastAPI + passive TS scanner, A4 PDF reports."],
-    ["ConsentArkhe (/consentarkhe)", "Policy gate & SHA-256 hash-chained audit ledger separating safe READs from gated writes/deletes with tamper detection."],
-    ["AQW (/aqw)", "Direct-HTTP contract, JSON schema, security-header & latency-budget QA runner (SSRF protected)."],
-    ["ADSC (/adsc)", "Quarantine-first CSV/ERP migration engine with normalization, duplicate/schema isolation & SHA-256 read-back reconciliation."],
+    ["Vesper  /  Prometheus (/prometheus)", "Night-Watch Threat Strategist — causal graph, entropy, burst z-scores & counterfactual gate ROI."],
+    ["Warden  /  Zero-Trust Sentinel (/sentinel)", "Chief Exposure Officer — DNS/HTTPS verified EASM, SSRF blocklist, Python/TS scanner & PDF reports."],
+    ["Axiom   /  AQW (/aqw)", "Principal Release Auditor — direct-HTTP contract, JSON schema & ms latency SLA verification."],
+    ["Sable   /  ADSC (/adsc)", "Principal Migration Controller — quarantine-first ERP staging & SHA-256 read-back reconciliation."],
+    ["Arbiter /  ConsentArkhe (/consentarkhe)", "Chief Trust & Authority Officer — policy gate, human sign-off & SHA-256 hash-chained audit ledger."],
   ];
   for (const [name, desc] of products) {
     page.drawText(`- ${name}`, { x: m + 4, y, size: 9.5, font: bold, color: rgb(0.12, 0.12, 0.14) });
