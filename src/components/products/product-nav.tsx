@@ -22,7 +22,7 @@ export function ProductNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#28171d] bg-[#060305]/92 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 shrink-0">
+        <Link href="/" prefetch={false} className="flex items-center gap-2 shrink-0">
           <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#3a2029] bg-[#060305]">
             <MellenthMark className="h-[18px] w-[18px]" />
           </span>

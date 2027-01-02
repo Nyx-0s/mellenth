@@ -81,6 +81,7 @@ export function computeReceiptHash(entry: Omit<LedgerReceipt, "receiptHash">): s
     actor: entry.actor,
     actionType: entry.actionType,
     target: entry.target,
+    description: entry.description,
     riskScore: entry.riskScore,
     verdict: entry.verdict,
     decisionStatus: entry.decisionStatus,

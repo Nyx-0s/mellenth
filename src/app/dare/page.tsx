@@ -104,7 +104,7 @@ const SSRF_PRESETS = [
 export default function DareArenaPage() {
   // Challenge 1: Arbiter SHA-256 Chain
   const [cleanChain, setCleanChain] = useState<LedgerReceipt[]>([]);
-  const [tamperText, setTamperText] = useState("Approved transfer — edited silently after sign-off");
+  const [tamperText, setTamperText] = useState("Approved silently after sign-off");
   const [arbiterLoading, setArbiterLoading] = useState(false);
   const [arbiterVerdict, setArbiterVerdict] = useState<VerificationResult | null>(null);
   const [arbiterTested, setArbiterTested] = useState(false);
@@ -444,7 +444,7 @@ export default function DareArenaPage() {
               onChange={(e) => setCsvInput(e.target.value)}
               rows={4}
               spellCheck={false}
-              className="mt-2 w-full rounded-md border border-[#3a2029] bg-[#060305] p-2.5 font-mono text-[10.5px] leading-4 text-white focus:border-amber-400 focus:outline-none"
+              className="mt-2 w-full overflow-x-auto whitespace-pre rounded-md border border-[#3a2029] bg-[#060305] p-2.5 font-mono text-[10px] leading-5 text-white focus:border-amber-400 focus:outline-none"
             />
 
             <Button
