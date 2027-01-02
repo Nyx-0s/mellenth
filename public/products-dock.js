@@ -25,6 +25,7 @@
     '<span class="ml-dot" aria-hidden="true"></span>' +
     '<span class="ml-label">Live Apps</span>' +
     '<a href="/employees" class="ml-room">AI Employees</a>' +
+    '<a href="/dare">Break It</a>' +
     '<a href="/prometheus">Prometheus</a>' +
     '<a href="/sentinel">Sentinel</a>' +
     '<a href="/consentarkhe">ConsentArkhe</a>' +
