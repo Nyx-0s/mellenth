@@ -1,0 +1,42 @@
+[
+  {
+    "id": "dare-launch",
+    "text": "Stop trusting AI \"demos\" built on fake dashboards.\n\nWe put 3 live production gates on the internet and dared everyone to break them:\n\n• Arbiter (ConsentArkhe): tamper 1 byte in a SHA-256 signed receipt\n• Sable (ADSC): slip a poisoned billing row past quarantine\n• Warden / Axiom (SSRF): aim our runner at localhost or 169.254.169.254\n\nNo signup. Zero mocks. Live APIs.\n\nFirst reproducible bypass gets public Hall-of-Fame credit + a lifetime Founding Workforce license.\n\nTry breaking it right now: https://mellenth.tech/dare\n\n#CyberSecurity #AIAgents #ZeroTrust #Startups #Mellenth"
+  },
+  {
+    "id": "salary-shock",
+    "text": "Manual security + QA + data ops shift: $18,000–$35,000/month.\n\nMellenth governed AI workforce (Vesper, Warden, Axiom, Sable, Arbiter): $490/mo Founding Pilot · $1,900/mo full 5-operator shift.\n\nEvery safe READ runs automatically.\nEvery risky WRITE freezes for your signature.\nEvery decision gets a SHA-256 receipt.\n\nWatch all 5 work live: https://mellenth.tech/employees\nDeck PDF: https://mellenth.tech/investor/Mellenth_Company_Profile_2027.pdf\n\n#AIWorkforce #SaaS #Founders #EnterpriseAI #Mellenth"
+  },
+  {
+    "id": "consent-first-security",
+    "text": "Most external security scanners brag about scanning the whole internet.\n\nWe refuse to run a single deep check without DNS TXT or HTTPS /.well-known ownership proof + strict SSRF IP blocking.\n\nThat's not a limitation — that's the reason enterprise buyers and CISOs can actually approve Zero-Trust Sentinel.\n\nNeed a clean, board-ready 72-Hour External Exposure Snapshot (₹9,999 India / $149 global)?\nStart here: https://mellenth.tech/pay\n\n#InfoSec #AttackSurface #CyberSecurityIndia #ZeroTrust"
+  },
+  {
+    "id": "arbiter-question",
+    "text": "Every founder racing to deploy \"autonomous AI agents\" eventually gets asked one brutal question by an enterprise buyer:\n\n\"Who approved that production write — and prove the log wasn't edited afterward?\"\n\nIf the answer is \"check the chat log,\" the deal dies.\n\nThat's why Arbiter sits in front of every Mellenth operator and seals every decision in a SHA-256 hash chain.\n\nTest our tamper detector live: https://mellenth.tech/consentarkhe\n\n#AIGovernance #Security #Compliance #B2BSaaS #Mellenth"
+  },
+  {
+    "id": "sable-erp-quarantine",
+    "text": "One bad CSV import quietly wrecks a billing ledger.\n\nDuplicate invoice IDs. Negative amounts. Bogus dates. Invalid emails.\n\nSable (powered by ADSC) isolates every poisoned row into quarantine with column-level fix hints, freezes bulk ERP commits at Arbiter for human sign-off, and outputs a SHA-256 read-back checksum.\n\nTry breaking Sable with your own dirty CSV: https://mellenth.tech/dare\n\n#DataEngineering #ERP #Automation #FinOps #Mellenth"
+  },
+  {
+    "id": "axiom-direct-http",
+    "text": "Why are teams still paying minutes per run for brittle CSS-selector browser QA that breaks every sprint?\n\nAxiom (powered by AQW) verifies live HTTP status codes, JSON contracts, security headers, and millisecond latency budgets directly — with strict SSRF blocking built in.\n\nRun a live suite right now: https://mellenth.tech/aqw\n\n#QA #DevOps #APITesting #Engineering #Mellenth"
+  },
+  {
+    "id": "vesper-prometheus",
+    "text": "By the time your alert dashboard turns red, the attack cascade already happened.\n\nVesper (powered by Prometheus) builds a directed causal graph across Actor → Endpoint → Resource using Shannon entropy, burst z-scores, and 2-hop risk propagation — then simulates the exact risk drop BEFORE you deploy a containment gate.\n\nWatch it live: https://mellenth.tech/prometheus\n\n#ThreatIntelligence #SecOps #CyberSecurity #Mellenth"
+  },
+  {
+    "id": "dogfood-bug-story",
+    "text": "When we launched our public \"Try to Break Mellenth\" page (/dare), testing our own live button immediately caught a real bug:\n\nOur SHA-256 receipt hash omitted the description field.\n\nWe didn't hide it. We patched it inside 3 minutes, pushed it live, and fuzz-tested all 12 receipt fields on production. Now flipping a single byte anywhere breaks the chain immediately.\n\nThat's the difference between a slide deck and real software.\n\nVerify it yourself: https://mellenth.tech/dare\n\n#BuildInPublic #SecurityEngineering #AIAgents #Mellenth"
+  },
+  {
+    "id": "investor-transparent",
+    "text": "Zero fake MRR. Zero fabricated customer logos. Just real deployed systems.\n\nMellenth's public Investor Data Room lists both what's live today (all 5 engines, 5 AI employees, Neon Postgres, Auth.js v5, PDF briefings, live payment rails) and what's next (paying pilot metrics, third-party pentest, SOC 2 readiness).\n\n14-slide Company Profile PDF: https://mellenth.tech/investor/Mellenth_Company_Profile_2027.pdf\nData Room: https://mellenth.tech/investor\n\n#Founders #PreSeed #IndianStartups #Deeptech #Mellenth"
+  },
+  {
+    "id": "founding-slots-cta",
+    "text": "Opening Founding Pilot slots for Mellenth:\n\n• India wedge — 72-Hour External Exposure Snapshot (Zero-Trust Sentinel): ₹9,999 flat + executive A4 PDF\n• Global — Founding AI Employee Pilot (1 governed workflow live): $490/mo\n\nNo 6-week sales call required. Watch the live shift first, then claim a slot with instant Proforma Invoice PDF.\n\nDemo: https://mellenth.tech/employees\nCheckout: https://mellenth.tech/pay\n\n#StartupIndia #CyberSecurity #AIWorkforce #Mellenth"
+  }
+]
