@@ -242,3 +242,17 @@ model Inquiry {
   status          String   @default("new")
   createdAt       DateTime @default(now())
 }
+
+model LinkedInConnection {
+  id            String    @id
+  personUrn     String
+  displayName   String?
+  encryptedTok  String
+  expiresAt     DateTime?
+  lastPostIndex Int       @default(0)
+  lastPostedAt  DateTime?
+  lastPostId    String?
+  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime  @default(now())
+}
+
